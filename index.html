@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Manejo – Poda & Manejo de Árvores</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+<!-- ════ HEADER ════ -->
+<header id="header">
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <!-- mini tree SVG in logo -->
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M11 2C8 2 5 5 5 8.5C5 11 6.5 13 8.5 14L8 20H14L13.5 14C15.5 13 17 11 17 8.5C17 5 14 2 11 2Z" fill="#6DB33F"/>
+        <rect x="10" y="14" width="2" height="6" rx="1" fill="#4A8A28"/>
+      </svg>
+    </div>
+    <div class="logo-label">
+      <strong>Work Manejo</strong>
+      <span>Poda &amp; Arboricultura</span>
+    </div>
+  </a>
+
+  <nav id="nav">
+    <a href="#servicos">Serviços</a>
+    <a href="#diferenciais">Sobre</a>
+    <a href="#testemunhos">Clientes</a>
+    <a href="#footer">Contato</a>
+    <a href="https://wa.me/5511913370493?text=Ol%C3%A1%21+Vim+pelo+site+da+Work+Manejo+e+gostaria+de+solicitar+um+or%C3%A7amento+gratuito.+%F0%9F%8C%B3" target="_blank" class="btn-quote">Orçamento Grátis →</a>
+  </nav>
+
+  <div class="burger" id="burger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+
+<!-- ════ HERO ════ -->
+<section id="hero">
+
+  <!-- Ilustração SVG — árvore sendo podada (estilo desenho/ilustração) -->
+  <div class="hero-image-panel">
+    <svg class="hero-illustration" viewBox="0 0 480 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- SKY / BACKGROUND CIRCLE -->
+      <circle cx="280" cy="240" r="200" fill="rgba(107,179,63,0.08)"/>
+
+      <!-- GROUND -->
+      <ellipse cx="240" cy="500" rx="200" ry="18" fill="#1a3d0a" opacity="0.5"/>
+      <rect x="80" y="492" width="320" height="14" rx="7" fill="#1a3d0a" opacity="0.3"/>
+
+      <!-- GRASS TUFTS -->
+      <path d="M90 500 Q95 480 100 500" stroke="#4A8A28" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M100 500 Q107 474 114 500" stroke="#5A9A30" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M110 500 Q117 484 124 500" stroke="#4A8A28" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M340 500 Q345 482 350 500" stroke="#4A8A28" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M352 500 Q359 476 366 500" stroke="#5A9A30" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M362 500 Q369 486 376 500" stroke="#4A8A28" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- TREE TRUNK (group animado) -->
+      <g class="tree-anim">
+        <!-- main trunk -->
+        <path d="M220 492 C218 440 215 380 212 320 C210 280 208 250 210 220" stroke="#5C3A1E" stroke-width="18" stroke-linecap="round"/>
+        <path d="M220 492 C222 440 225 380 228 320 C230 280 232 250 230 220" stroke="#7A4F2A" stroke-width="12" stroke-linecap="round"/>
+        <!-- bark texture lines -->
+        <path d="M216 380 C210 372 208 360 212 352" stroke="#4A2E12" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M222 420 C228 410 230 400 224 392" stroke="#4A2E12" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+        <path d="M217 340 C213 330 212 318 216 310" stroke="#4A2E12" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+
+        <!-- branch left big -->
+        <path d="M214 340 C190 320 165 300 145 275" stroke="#6B4220" stroke-width="9" stroke-linecap="round"/>
+        <path d="M145 275 C130 258 118 248 105 235" stroke="#6B4220" stroke-width="6" stroke-linecap="round"/>
+        <!-- branch right (already pruned - stub) -->
+        <path d="M225 300 C250 278 270 260 280 245" stroke="#6B4220" stroke-width="8" stroke-linecap="round"/>
+        <!-- cut mark on right branch -->
+        <circle cx="280" cy="245" r="9" fill="#8a5530"/>
+        <ellipse cx="280" cy="245" rx="8" ry="4" fill="#a06035"/>
+        <line x1="274" y1="242" x2="286" y2="248" stroke="#7a4820" stroke-width="1.5"/>
+        <line x1="274" y1="248" x2="286" y2="242" stroke="#7a4820" stroke-width="1.5"/>
+
+        <!-- branch upper center -->
+        <path d="M218 260 C218 235 220 210 222 185" stroke="#6B4220" stroke-width="7" stroke-linecap="round"/>
+
+        <!-- FOLIAGE CLUSTERS -->
+        <!-- left cluster - big, irregular -->
+        <ellipse cx="120" cy="220" rx="72" ry="62" fill="#2e6b18" opacity="0.9"/>
+        <ellipse cx="95" cy="200" rx="50" ry="45" fill="#3d7d20" opacity="0.85"/>
+        <ellipse cx="148" cy="195" rx="48" ry="40" fill="#2a6016" opacity="0.8"/>
+        <ellipse cx="105" cy="175" rx="38" ry="32" fill="#4a8a28" opacity="0.9"/>
+        <ellipse cx="140" cy="170" rx="35" ry="30" fill="#3d7d20"/>
+        <!-- highlight -->
+        <ellipse cx="95" cy="168" rx="22" ry="18" fill="#5aa030" opacity="0.6"/>
+
+        <!-- center upper cluster -->
+        <ellipse cx="222" cy="160" rx="58" ry="52" fill="#2e6b18" opacity="0.95"/>
+        <ellipse cx="205" cy="142" rx="42" ry="38" fill="#3d7d20" opacity="0.9"/>
+        <ellipse cx="240" cy="138" rx="40" ry="35" fill="#2a6016" opacity="0.85"/>
+        <ellipse cx="220" cy="122" rx="34" ry="28" fill="#4a8a28"/>
+        <ellipse cx="210" cy="110" rx="20" ry="18" fill="#5aa030" opacity="0.7"/>
+
+        <!-- right cluster (partially cut, jagged edge) -->
+        <path d="M300 230 C310 200 320 180 305 160 C295 148 278 145 265 152 C252 158 248 172 252 185 C256 198 270 210 285 220 Z" fill="#2e6b18" opacity="0.75"/>
+        <path d="M265 152 C278 140 295 138 308 148 C318 156 322 170 316 182" stroke="#4a8a28" stroke-width="2" fill="none" opacity="0.5"/>
+        <!-- cut leaves scattered -->
+        <ellipse cx="310" cy="225" rx="10" ry="6" fill="#4a8a28" opacity="0.6" transform="rotate(-30 310 225)"/>
+        <ellipse cx="325" cy="240" rx="8" ry="5" fill="#3d7d20" opacity="0.5" transform="rotate(15 325 240)"/>
+      </g>
+
+      <!-- FALLING / CUT LEAVES (animated) -->
+      <g class="leaf1">
+        <ellipse cx="308" cy="195" rx="9" ry="5" fill="#6db33f" opacity="0.9" transform="rotate(-40 308 195)"/>
+      </g>
+      <g class="leaf2">
+        <ellipse cx="295" cy="178" rx="7" ry="4" fill="#5aa030" opacity="0.85" transform="rotate(20 295 178)"/>
+      </g>
+      <g class="leaf3">
+        <ellipse cx="318" cy="210" rx="8" ry="4.5" fill="#4a8a28" opacity="0.8" transform="rotate(-15 318 210)"/>
+      </g>
+
+      <!-- PERSON / WORKER -->
+      <!-- Ladder -->
+      <rect x="290" y="300" width="5" height="180" rx="2.5" fill="#8B7355"/>
+      <rect x="335" y="320" width="5" height="160" rx="2.5" fill="#8B7355"/>
+      <rect x="290" y="340" width="50" height="5" rx="2.5" fill="#A0896A"/>
+      <rect x="290" y="380" width="50" height="5" rx="2.5" fill="#A0896A"/>
+      <rect x="290" y="420" width="50" height="5" rx="2.5" fill="#A0896A"/>
+      <rect x="290" y="460" width="50" height="5" rx="2.5" fill="#A0896A"/>
+
+      <!-- Worker body -->
+      <!-- boots -->
+      <rect x="306" y="448" width="13" height="10" rx="3" fill="#333"/>
+      <rect x="320" y="448" width="13" height="10" rx="3" fill="#333"/>
+      <!-- pants -->
+      <rect x="306" y="420" width="12" height="32" rx="4" fill="#3B5998"/>
+      <rect x="320" y="420" width="12" height="32" rx="4" fill="#3B5998"/>
+      <!-- belt -->
+      <rect x="303" y="418" width="32" height="5" rx="2" fill="#5C3A1E"/>
+      <!-- torso / vest -->
+      <rect x="302" y="385" width="34" height="36" rx="6" fill="#E8A020"/>
+      <!-- vest stripes (safety) -->
+      <rect x="302" y="396" width="34" height="5" rx="2" fill="#FFD54F" opacity="0.8"/>
+      <rect x="302" y="410" width="34" height="5" rx="2" fill="#FFD54F" opacity="0.8"/>
+      <!-- arms -->
+      <!-- left arm (down) -->
+      <path d="M302 392 C290 395 282 400 278 410" stroke="#F4A261" stroke-width="9" stroke-linecap="round"/>
+      <!-- right arm (holding saw up) -->
+      <path d="M336 390 C348 378 355 368 358 355" stroke="#F4A261" stroke-width="9" stroke-linecap="round"/>
+      <!-- left hand -->
+      <circle cx="278" cy="412" r="6" fill="#F4A261"/>
+      <!-- right hand -->
+      <circle cx="360" cy="353" r="6" fill="#F4A261"/>
+      <!-- helmet -->
+      <ellipse cx="319" cy="376" rx="18" ry="10" fill="#E8A020"/>
+      <path d="M302 378 Q319 365 336 378" fill="#FFB300"/>
+      <!-- face -->
+      <circle cx="319" cy="384" r="10" fill="#F4A261"/>
+      <!-- eyes -->
+      <circle cx="315" cy="382" r="2" fill="#333"/>
+      <circle cx="323" cy="382" r="2" fill="#333"/>
+      <!-- mouth smile -->
+      <path d="M315 388 Q319 392 323 388" stroke="#333" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- goggles -->
+      <ellipse cx="315" cy="381" rx="4" ry="3.5" fill="none" stroke="#555" stroke-width="1.5"/>
+      <ellipse cx="323" cy="381" rx="4" ry="3.5" fill="none" stroke="#555" stroke-width="1.5"/>
+      <line x1="319" y1="381" x2="319" y2="381" stroke="#555" stroke-width="1.5"/>
+
+      <!-- CHAINSAW / PRUNING SAW -->
+      <g class="blade-anim">
+        <!-- handle -->
+        <rect x="352" y="346" width="30" height="12" rx="5" fill="#555"/>
+        <rect x="355" y="342" width="14" height="8" rx="3" fill="#777"/>
+        <!-- blade -->
+        <rect x="380" y="349" width="55" height="6" rx="3" fill="#AAA"/>
+        <!-- teeth -->
+        <path d="M382 349 L386 343 L390 349 L394 343 L398 349 L402 343 L406 349 L410 343 L414 349 L418 343 L422 349 L426 343 L430 349 L434 343" stroke="#999" stroke-width="1.5" fill="none"/>
+        <!-- motor body -->
+        <rect x="352" y="348" width="30" height="14" rx="4" fill="#444"/>
+        <circle cx="362" cy="355" r="4" fill="#E8A020"/>
+      </g>
+
+      <!-- SAWDUST / chips -->
+      <circle cx="300" cy="250" r="3" fill="#A0896A" opacity="0.6"/>
+      <circle cx="310" cy="260" r="2" fill="#8B7355" opacity="0.5"/>
+      <circle cx="295" cy="268" r="2.5" fill="#A0896A" opacity="0.55"/>
+
+      <!-- DECORATIVE dashed cut line -->
+      <line x1="278" y1="245" x2="350" y2="245" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" stroke-dasharray="6 4"/>
+      <text x="352" y="249" font-size="9" fill="rgba(255,255,255,0.4)" font-family="Montserrat, sans-serif">corte</text>
+    </svg>
+  </div>
+
+  <div class="hero-orb"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">✦ Manejo Profissional de Árvores em São Paulo</div>
+
+    <h1 class="hero-title">
+      Suas Árvores,<br><em>Nossa Especialidade.</em>
+    </h1>
+
+    <p class="hero-subtitle">
+      Poda técnica, manejo seguro e cuidado especializado para manter suas árvores sempre saudáveis, seguras e belas.
+    </p>
+
+    <div class="hero-cta">
+      <a href="https://wa.me/5511913370493?text=Ol%C3%A1%21+Vim+pelo+site+da+Work+Manejo+e+gostaria+de+solicitar+um+or%C3%A7amento+gratuito.+%F0%9F%8C%B3" target="_blank" class="btn-primary">Solicitar Orçamento</a>
+      <a href="#servicos" class="btn-ghost">Ver Serviços</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">12<span>+</span></div>
+        <div class="stat-label">Anos de Experiência</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">850<span>+</span></div>
+        <div class="stat-label">Árvores Manejadas</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4.9<span>★</span></div>
+        <div class="stat-label">Avaliação Média</div>
+      </div>
+    </div>
+  </div>
+
+  <svg class="hero-grass" viewBox="0 0 1440 220" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0 180 Q100 120 180 160 Q240 90 310 155 Q380 110 440 170 Q500 100 570 160 Q640 80 710 155 Q780 115 840 165 Q900 90 970 155 Q1040 120 1100 162 Q1160 95 1230 158 Q1300 130 1380 165 L1440 160 L1440 220 L0 220Z" fill="rgba(255,255,255,0.04)"/>
+    <path d="M0 200 Q80 160 160 190 Q230 155 290 185 Q360 165 430 192 Q500 158 570 190 Q650 162 720 192 Q800 168 860 195 Q930 162 1000 192 Q1080 168 1150 194 Q1220 162 1300 193 Q1370 170 1440 195 L1440 220 L0 220Z" fill="rgba(255,255,255,0.06)"/>
+    <path d="M0 210 L1440 210 L1440 220 L0 220Z" fill="white"/>
+  </svg>
+</section>
+
+
+<!-- ════ SERVIÇOS ════ -->
+<section id="servicos">
+  <div class="services-header reveal">
+    <div class="section-tag">✦ O Que Fazemos</div>
+    <h2 class="section-title">Serviços Completos<br>de Manejo Arbóreo</h2>
+    <p class="section-sub">Do diagnóstico à execução, cuidamos de cada etapa para garantir a saúde, segurança e beleza das suas árvores.</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3C10 3 7 7 7 11C7 14 9 16.5 12 17.5L11.5 25H16.5L16 17.5C19 16.5 21 14 21 11C21 7 18 3 14 3Z" fill="#2e6b18"/><rect x="13" y="17" width="2" height="7" rx="1" fill="#1e4d0f"/><path d="M5 22 L8 18 M23 22 L20 18" stroke="#4a8a28" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+      <div class="service-title">Poda Técnica de Árvores</div>
+      <p class="service-desc">Poda de formação, limpeza, condução e rejuvenescimento executada por arboristas certificados, com respeito total à fisiologia da planta.</p>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.1s">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="12" y="2" width="4" height="18" rx="2" fill="#2e6b18"/><path d="M7 10 L12 14 M21 10 L16 14" stroke="#4a8a28" stroke-width="2" stroke-linecap="round"/><path d="M4 22 Q14 18 24 22" stroke="#1e4d0f" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="24" r="2" fill="#1e4d0f"/></svg>
+      </div>
+      <div class="service-title">Remoção com Segurança</div>
+      <p class="service-desc">Remoção controlada de árvores mortas, doentes ou de risco, com uso de equipamentos especializados e total respeito à legislação ambiental.</p>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.2s">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C11 4 8 7 8 10.5C8 13 9.5 15 12 16L11.5 22H16.5L16 16C18.5 15 20 13 20 10.5C20 7 17 4 14 4Z" fill="#2e6b18" opacity="0.7"/><circle cx="14" cy="10" r="3" fill="#6db33f"/><path d="M10 24 Q14 20 18 24" stroke="#1e4d0f" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="service-title">Diagnóstico Fitossanitário</div>
+      <p class="service-desc">Avaliação completa da saúde da árvore, identificação de pragas, fungos e doenças, com plano de tratamento preventivo e curativo personalizado.</p>
+    </div>
+
+    <div class="service-card reveal" style="transition-delay:.3s">
+      <div class="service-icon">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M6 20 L14 6 L22 20 Z" fill="#2e6b18" opacity="0.8"/><path d="M9 20 L14 10 L19 20 Z" fill="#4a8a28"/><rect x="12" y="20" width="4" height="6" rx="1" fill="#1e4d0f"/><path d="M4 26 L24 26" stroke="#1e4d0f" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="service-title">Plantio &amp; Tutoreamento</div>
+      <p class="service-desc">Seleção de espécies adequadas ao local, plantio técnico com preparo de solo e tutoreamento correto para garantir crescimento saudável desde o início.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ DIFERENCIAIS ════ -->
+<section id="diferenciais">
+  <div class="diff-left reveal">
+    <div class="section-tag">✦ Por Que Escolher a Work Manejo</div>
+    <h2 class="section-title">Segurança &amp; Técnica<br>em Cada Corte</h2>
+    <p class="section-sub">Somos mais do que podadores — somos arboristas que respeitam a árvore, o ambiente e a sua propriedade.</p>
+  </div>
+
+  <div class="diff-items">
+    <div class="diff-item reveal">
+      <div class="diff-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2L4 6V12C4 16.4 7.4 20.5 12 22C16.6 20.5 20 16.4 20 12V6L12 2Z" fill="#6db33f" opacity="0.8"/><path d="M9 12L11 14L15 10" stroke="white" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="diff-text">
+        <h4>Equipe Certificada &amp; Segurada</h4>
+        <p>Todos os profissionais possuem NR-35 (trabalho em altura) e a empresa conta com seguro de responsabilidade civil. Você tem total tranquilidade durante a execução.</p>
+      </div>
+    </div>
+
+    <div class="diff-item reveal" style="transition-delay:.1s">
+      <div class="diff-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect x="5" y="2" width="14" height="20" rx="3" fill="#6db33f" opacity="0.8"/><rect x="8" y="7" width="8" height="2" rx="1" fill="white"/><rect x="8" y="11" width="6" height="2" rx="1" fill="white"/><circle cx="16" cy="17" r="3" fill="white"/><path d="M15 17L16 18L17.5 16" stroke="#4a8a28" stroke-width="1.2"/></svg>
+      </div>
+      <div class="diff-text">
+        <h4>Agendamento Fácil via WhatsApp</h4>
+        <p>Entre em contato e receba seu orçamento em minutos. Agendamos no horário que for melhor para você, com confirmação e lembrete no dia do serviço.</p>
+      </div>
+    </div>
+
+    <div class="diff-item reveal" style="transition-delay:.2s">
+      <div class="diff-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#6db33f" opacity="0.8"/><path d="M4 20C4 16.7 7.6 14 12 14C16.4 14 20 16.7 20 20" stroke="#6db33f" stroke-width="2" stroke-linecap="round"/><circle cx="19" cy="7" r="2.5" fill="#4a8a28"/><path d="M18 7L19 8L21 6" stroke="white" stroke-width="1.2"/></svg>
+      </div>
+      <div class="diff-text">
+        <h4>Arboristas Especializados</h4>
+        <p>Nossa equipe tem formação técnica em arboricultura urbana, com treinamento contínuo em podas, avaliação de risco e preservação de espécies nativas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ TESTEMUNHOS ════ -->
+<section id="testemunhos">
+  <div class="testi-header reveal">
+    <div class="section-tag">✦ O Que Nossos Clientes Dizem</div>
+    <h2 class="section-title">Resultados que<br>Falam por Si</h2>
+    <p class="section-sub">Mais de 850 árvores manejadas em São Paulo. Veja o que nossos clientes dizem sobre o nosso trabalho.</p>
+  </div>
+
+  <div class="testi-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">A Work Manejo podou três ipês gigantes no meu condomínio com uma precisão incrível. A equipe foi super profissional, limpou tudo ao final e o resultado ficou impecável.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩</div>
+        <div>
+          <div class="testi-name">Fernanda Oliveira</div>
+          <div class="testi-role">Síndica · Condomínio Vila Nova, SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.1s">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Tinha um eucalipto de risco encostado na minha casa. A Work Manejo removeu com segurança total, sem dano nenhum à estrutura. Trabalho técnico e muito cuidadoso.</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👨</div>
+        <div>
+          <div class="testi-name">Ricardo Mendes</div>
+          <div class="testi-role">Cliente residencial · Alphaville, SP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testi-card reveal" style="transition-delay:.2s">
+      <div class="testi-stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Fizeram o diagnóstico das mangueiras do meu sítio, identificaram um fungo e trataram tudo. Hoje as árvores estão produzindo como nunca. Recomendo demais!</p>
+      <div class="testi-author">
+        <div class="testi-avatar">👩‍🦱</div>
+        <div>
+          <div class="testi-name">Carla Santos</div>
+          <div class="testi-role">Proprietária rural · Região de Cotia, SP</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════ FOOTER ════ -->
+<footer id="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo">
+        <div class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M11 2C8 2 5 5 5 8.5C5 11 6.5 13 8.5 14L8 20H14L13.5 14C15.5 13 17 11 17 8.5C17 5 14 2 11 2Z" fill="#6DB33F"/><rect x="10" y="14" width="2" height="6" rx="1" fill="#4A8A28"/></svg>
+        </div>
+        <div class="logo-label">
+          <strong>Work Manejo</strong>
+          <span>Poda &amp; Arboricultura</span>
+        </div>
+      </a>
+      <p>Cuidamos das suas árvores com técnica, segurança e respeito à natureza. Referência em manejo arbóreo em São Paulo desde 2012.</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Instagram">📸</a>
+        <a href="#" class="social-link" aria-label="Facebook">👍</a>
+        <a href="https://wa.me/5511913370493?text=Ol%C3%A1%21+Vim+pelo+site+da+Work+Manejo+e+gostaria+de+solicitar+um+or%C3%A7amento+gratuito.+%F0%9F%8C%B3" target="_blank" class="social-link" aria-label="WhatsApp">💬</a>
+        <a href="#" class="social-link" aria-label="YouTube">▶️</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h5>Serviços</h5>
+      <ul>
+        <li><a href="#servicos">Poda Técnica</a></li>
+        <li><a href="#servicos">Remoção com Segurança</a></li>
+        <li><a href="#servicos">Diagnóstico Fitossanitário</a></li>
+        <li><a href="#servicos">Plantio &amp; Tutoreamento</a></li>
+        <li><a href="#servicos">Consultoria Arbórea</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h5>Contato</h5>
+      <div class="contact-info">
+        <div class="contact-line">
+          <span>📍</span>
+          <span>São Paulo, SP<br>Atendemos toda a RMSP</span>
+        </div>
+        <div class="contact-line">
+          <span>📞</span>
+          <a href="https://wa.me/5511913370493" target="_blank" style="color:inherit;text-decoration:none;">(11) 91337-0493</a>
+        </div>
+        <div class="contact-line">
+          <span>✉️</span>
+          <span>contato@workmanejo.com.br</span>
+        </div>
+        <div class="contact-line">
+          <span>🕐</span>
+          <span>Seg–Sáb: 7h às 18h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-form">
+      <h5>Solicite um Orçamento</h5>
+      <div class="form-row">
+        <input type="text" class="form-input" placeholder="Seu nome" id="f-nome">
+        <input type="tel" class="form-input" placeholder="WhatsApp" id="f-wpp">
+        <input type="email" class="form-input" placeholder="Seu e-mail" id="f-email">
+        <select class="form-input" id="f-servico" style="color: rgba(255,255,255,.35);" onchange="this.style.color='white'">
+          <option value="" style="color:#333">Serviço desejado</option>
+          <option style="color:#333">Poda Técnica</option>
+          <option style="color:#333">Remoção de Árvore</option>
+          <option style="color:#333">Diagnóstico Fitossanitário</option>
+          <option style="color:#333">Plantio &amp; Tutoreamento</option>
+          <option style="color:#333">Pacote Completo</option>
+        </select>
+        <button class="btn-form" onclick="handleFormSubmit(event)">Quero Meu Orçamento Grátis →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 Work Manejo. Todos os direitos reservados.</p>
+    <p><a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></p>
+  </div>
+</footer>
+
+
+<script src="JS/javaScript.js"></script>
+</body>
+</html>
